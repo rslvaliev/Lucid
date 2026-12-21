@@ -1,0 +1,9 @@
+.DS_Store
+
+# личные настройки Xcode
+xcuserdata/
+*.xcuserstate
+
+# старые версии и тяжёлые картинки и видео
+Archive/
+Preview/
