@@ -15,9 +15,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B00000000000000000000008"
-               BuildableName = "LucidPhone.app"
-               ReferencedContainer = "container:Sboy.xcodeproj">
+               BlueprintIdentifier = "A00000000000000000000008"
+               BuildableName = "Lucid.app"
+               ReferencedContainer = "container:Lucid.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,9 +44,9 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B00000000000000000000008"
-            BuildableName = "LucidPhone.app"
-            ReferencedContainer = "container:Sboy.xcodeproj">
+            BlueprintIdentifier = "A00000000000000000000008"
+            BuildableName = "Lucid.app"
+            ReferencedContainer = "container:Lucid.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -60,9 +60,9 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B00000000000000000000008"
-            BuildableName = "LucidPhone.app"
-            ReferencedContainer = "container:Sboy.xcodeproj">
+            BlueprintIdentifier = "A00000000000000000000008"
+            BuildableName = "Lucid.app"
+            ReferencedContainer = "container:Lucid.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

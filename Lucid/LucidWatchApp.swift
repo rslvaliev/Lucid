@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SboyApp: App {
+struct LucidWatchApp: App {
     var body: some Scene {
         WindowGroup { ContentView() }
     }

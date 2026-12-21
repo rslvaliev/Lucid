@@ -44,10 +44,10 @@ MainActor.assumeIsolated {
         f.deal()
         for _ in 0..<book.count / 5 { met += f.quotes.prefix(5).map(\.id); f.deal(read: Set(0..<5)) }
         check(Set(met).count == book.count && f.seen.isEmpty, "по 5 цитат за заход: без повторов, пока не увидишь все, потом заново")
-        let store = UserDefaults(suiteName: "sboy-test")!
+        let store = UserDefaults(suiteName: "lucid-test")!
         f.deal(read: [0, 3]); f.save(to: store)
         check(Fate.load(from: store).seen == f.seen && f.seen.count == 2, "прочитанное сохраняется")
-        store.removePersistentDomain(forName: "sboy-test")
+        store.removePersistentDomain(forName: "lucid-test")
         check(Set(book.map(\.text)).count == book.count && Set(book.map(\.id)).count == book.count, "нет дублей, всего \(book.count)")
         print("     Ницше: \(book.filter { $0.author == "Фридрих Ницше" }.count), без автора: \(book.filter { $0.author == nil }.count)")
         check(Set(pictures).count == 560 && book.count == 1120 && Dictionary(grouping: book, by: \.scene).values.allSatisfy { $0.count == 2 }, "560 экранов, 1120 цитат, по 2 на каждый")
@@ -249,7 +249,7 @@ MainActor.assumeIsolated {
         } }
     case "link":
         // Посылка с телефона доходит до часов без потерь, часы её помнят, и лента начинается с выбранного.
-        let box = UserDefaults(suiteName: "sboy-link")!
+        let box = UserDefaults(suiteName: "lucid-link")!
         check(!Choice(from: box).ready, "пока телефон молчит, часы просят его настроить")
         for c in [Choice(ready: true, sections: [.love, .stoic], language: .en), Choice(ready: false, sections: [.love], language: .ru), Choice(ready: true, sections: Set(Section.allCases), language: .ru)] {
             let got = Choice(message: c.message.merging(["at": Date.now]) { a, _ in a })!
@@ -257,8 +257,8 @@ MainActor.assumeIsolated {
             check(got == c && Choice(from: box) == c && PropertyListSerialization.propertyList(c.message, isValidFor: .binary), "выбор дошёл и запомнился: готово \(c.ready), секций \(c.sections.count), \(c.language)")
         }
         check(Choice(message: ["ready": true, "sections": ["love", "будущая"], "language": "ru"])?.sections == [.love] && Choice(message: [:]) == nil, "незнакомая секция и пустая посылка не ломают часы")
-        box.removePersistentDomain(forName: "sboy-link")
-        let mine = Choice(ready: true, sections: [.love], language: .en), deal = Fate.load(from: UserDefaults(suiteName: "sboy-link2")!, favour: mine.favour), told = QuoteBook.tell(deal.quotes, in: .en)
+        box.removePersistentDomain(forName: "lucid-link")
+        let mine = Choice(ready: true, sections: [.love], language: .en), deal = Fate.load(from: UserDefaults(suiteName: "lucid-link2")!, favour: mine.favour), told = QuoteBook.tell(deal.quotes, in: .en)
         check(deal.quotes.prefix(20).filter { mine.favour.contains($0.id) }.count >= 18 && told.allSatisfy { $0.language == .en } && told.map(\.id) == deal.quotes.map(\.id), "на часах сначала любовь и всё по-английски")
         png(HStack(spacing: 0) {
             ForEach([0.3, 0.6, 1.0, 4.0], id: \.self) { watch(Gate(language: .ru, time: $0 + 2, age: $0), 208, 248) }
@@ -475,7 +475,7 @@ MainActor.assumeIsolated {
             }.min()!
         }
         func span(_ a: UInt64) -> Double { Double(DispatchTime.now().uptimeNanoseconds - a) / 1e6 }
-        let t1 = DispatchTime.now().uptimeNanoseconds, deck = Fate.load(from: UserDefaults(suiteName: "sboy-bench")!, book: QuoteBook.translated).quotes, t2 = span(t1)
+        let t1 = DispatchTime.now().uptimeNanoseconds, deck = Fate.load(from: UserDefaults(suiteName: "lucid-bench")!, book: QuoteBook.translated).quotes, t2 = span(t1)
         let t3 = DispatchTime.now().uptimeNanoseconds; _ = QuoteBook.tell(deck, in: .en)
         print(String(format: "запуск: книга %.1f мс, перевод и тасовка %.1f мс, смена языка %.2f мс", loaded, t2, span(t3)))
         let lays = QuoteBook.translated.flatMap { [$0, $0.told(in: .en)!] }.map { q in let a = DispatchTime.now().uptimeNanoseconds; _ = Lettering.of(q, width: 346); return (span(a), q.text) }.sorted { $0.0 > $1.0 }
@@ -540,7 +540,7 @@ MainActor.assumeIsolated {
             return ms.min()!   // самый чистый кадр: чужая нагрузка на Mac может только замедлить
         }
         let start = DispatchTime.now().uptimeNanoseconds
-        _ = Fate.load(from: UserDefaults(suiteName: "sboy-bench")!)
+        _ = Fate.load(from: UserDefaults(suiteName: "lucid-bench")!)
         print(String(format: "запуск: книга %.1f мс, тасовка %.1f мс", loaded, Double(DispatchTime.now().uptimeNanoseconds - start) / 1e6))
         if mode == "bench" {
         // Два круга в случайном порядке: фоновая нагрузка не ложится на одни и те же экраны.

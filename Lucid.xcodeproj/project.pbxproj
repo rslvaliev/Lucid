@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		C00000000000000000000001 /* Sboy.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A00000000000000000000001 /* Sboy.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C00000000000000000000001 /* Lucid.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A00000000000000000000001 /* Lucid.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -16,7 +16,7 @@
 			containerPortal = A00000000000000000000009 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A00000000000000000000008;
-			remoteInfo = Sboy;
+			remoteInfo = Lucid;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -27,7 +27,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				C00000000000000000000001 /* Sboy.app in Embed Watch Content */,
+				C00000000000000000000001 /* Lucid.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -35,30 +35,30 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A00000000000000000000001 /* Sboy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sboy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000001 /* Lucid.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lucid.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B00000000000000000000001 /* LucidPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LucidPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0000000000000000000000C /* Phone-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Phone-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		B00000000000000000000003 /* Exceptions for "Sboy" folder in "LucidPhone" target */ = {
+		B00000000000000000000003 /* Exceptions for "Lucid" folder in "LucidPhone" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppIcon.icon,
 				ContentView.swift,
-				SboyApp.swift,
+				LucidWatchApp.swift,
 			);
 			target = B00000000000000000000008 /* LucidPhone */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A00000000000000000000002 /* Sboy */ = {
+		A00000000000000000000002 /* Lucid */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				B00000000000000000000003 /* Exceptions for "Sboy" folder in "LucidPhone" target */,
+				B00000000000000000000003 /* Exceptions for "Lucid" folder in "LucidPhone" target */,
 			);
-			path = Sboy;
+			path = Lucid;
 			sourceTree = "<group>";
 		};
 		B00000000000000000000002 /* Phone */ = {
@@ -89,7 +89,7 @@
 		A00000000000000000000003 = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000002 /* Sboy */,
+				A00000000000000000000002 /* Lucid */,
 				B00000000000000000000002 /* Phone */,
 				B0000000000000000000000C /* Phone-Info.plist */,
 				A00000000000000000000004 /* Products */,
@@ -99,7 +99,7 @@
 		A00000000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000001 /* Sboy.app */,
+				A00000000000000000000001 /* Lucid.app */,
 				B00000000000000000000001 /* LucidPhone.app */,
 			);
 			name = Products;
@@ -108,9 +108,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A00000000000000000000008 /* Sboy */ = {
+		A00000000000000000000008 /* Lucid */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A0000000000000000000000A /* Build configuration list for PBXNativeTarget "Sboy" */;
+			buildConfigurationList = A0000000000000000000000A /* Build configuration list for PBXNativeTarget "Lucid" */;
 			buildPhases = (
 				A00000000000000000000005 /* Sources */,
 				A00000000000000000000006 /* Frameworks */,
@@ -121,11 +121,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A00000000000000000000002 /* Sboy */,
+				A00000000000000000000002 /* Lucid */,
 			);
-			name = Sboy;
-			productName = Sboy;
-			productReference = A00000000000000000000001 /* Sboy.app */;
+			name = Lucid;
+			productName = Lucid;
+			productReference = A00000000000000000000001 /* Lucid.app */;
 			productType = "com.apple.product-type.application";
 		};
 		B00000000000000000000008 /* LucidPhone */ = {
@@ -143,7 +143,7 @@
 				C00000000000000000000004 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				A00000000000000000000002 /* Sboy */,
+				A00000000000000000000002 /* Lucid */,
 				B00000000000000000000002 /* Phone */,
 			);
 			name = LucidPhone;
@@ -161,7 +161,7 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 			};
-			buildConfigurationList = A0000000000000000000000B /* Build configuration list for PBXProject "Sboy" */;
+			buildConfigurationList = A0000000000000000000000B /* Build configuration list for PBXProject "Lucid" */;
 			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -176,7 +176,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A00000000000000000000008 /* Sboy */,
+				A00000000000000000000008 /* Lucid */,
 				B00000000000000000000008 /* LucidPhone */,
 			);
 		};
@@ -219,7 +219,7 @@
 /* Begin PBXTargetDependency section */
 		C00000000000000000000004 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A00000000000000000000008 /* Sboy */;
+			target = A00000000000000000000008 /* Lucid */;
 			targetProxy = C00000000000000000000002 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -364,7 +364,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A0000000000000000000000A /* Build configuration list for PBXNativeTarget "Sboy" */ = {
+		A0000000000000000000000A /* Build configuration list for PBXNativeTarget "Lucid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A0000000000000000000000C /* Debug */,
@@ -373,7 +373,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A0000000000000000000000B /* Build configuration list for PBXProject "Sboy" */ = {
+		A0000000000000000000000B /* Build configuration list for PBXProject "Lucid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A0000000000000000000000E /* Debug */,
