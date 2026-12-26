@@ -71,13 +71,9 @@ They run on the Mac without a simulator and print `ok` or `FAIL`:
 
 The scripts expect an Apple silicon Mac and the macOS 26.5 SDK from the Command Line Tools. If yours is different, change the SDK path inside the script.
 
-## About the quotes
-
-234 of the 1120 lines were written for this app. The rest belong to their authors. Most of them have not been checked against a source yet: 878 are marked with a `?` in [`Lucid/English.swift`](Lucid/English.swift), so please do not cite them from here. Many of the translations are our own, and some long quotes are shortened.
-
 ## Rights
 
-© 2026 Ruslan Valiev. The code is here to read. It has no open-source licence yet, so please ask before reusing it. Quotes belong to their authors, and some may still be under copyright.
+© 2026 Ruslan Valiev. The code is here to read. It has no open-source licence yet, so please ask before reusing it. Quotes belong to their authors.
 
 ## Credits
 
