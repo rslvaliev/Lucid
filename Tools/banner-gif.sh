@@ -8,11 +8,12 @@
 #   ./Tools/banner-gif.sh <папка> dial <рамка часов.png>                      часы внизу и кольцо предметов, 1400×787, круг 12 секунд
 #   ./Tools/banner-gif.sh <папка> light <папка с готовыми гифками>           облегчённые версии: вдвое меньше по сторонам
 set -e
+source ${0:A:h}/sdk.sh
 root=${0:A:h:h}; tmp=${TMPDIR:-/tmp}/lucid-storyboard-build; work=$(mktemp -d); trap 'rm -r $work' EXIT; export FPS=50
 "$root/Tools/storyboard.sh" $work none >/dev/null      # собирает движок, если он менялся
 # Шрифты и фигуры настройки берём прямо из приложения: сам Glassware.swift на Mac не собирается, в нём есть UIKit.
 { echo 'import SwiftUI'; echo '@testable import Engine'; for n in 'enum Ink' 'enum Figure' 'struct Glint'; do sed -n "/^$n/,/^}/p" $root/Phone/Glassware.swift; done; } > $tmp/Ware.swift
-swiftc -O -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -target arm64-apple-macosx26.0 -I $tmp -L $tmp -lEngine $root/Tools/Banner/{main,Setup}.swift $tmp/Ware.swift -o $tmp/banner
+swiftc -O -sdk $sdk -target arm64-apple-macosx26.0 -I $tmp -L $tmp -lEngine $root/Tools/Banner/{main,Setup}.swift $tmp/Ware.swift -o $tmp/banner
 clang -O3 -ffast-math -w $root/Tools/Banner/gif.c -o $tmp/gifmake
 mkdir -p "$1"
 if [[ $2 == cat ]]; then
