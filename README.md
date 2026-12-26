@@ -9,6 +9,12 @@ Lucid is a quote app for Apple Watch and iPhone. You scroll, and every quote arr
 The quote app I used before was plain text on black, and it felt too plain. I kept the black and gave each line an object to go with it: a snail, a key, a sleeping bear.
 
 <p align="center">
+  <a href="docs/film.mp4"><img src="docs/film.jpg" alt="A frame from the film: You are not a cog, with a glass gear and a heart in place of the letter O" width="100%"></a>
+  <br>
+  <a href="docs/film.mp4">▶ Watch the film</a>, 44 seconds, with sound
+</p>
+
+<p align="center">
   <img src="docs/watch.gif" alt="Paging through quotes on Apple Watch" width="49%">
   <img src="docs/phone.gif" alt="Paging through quotes on iPhone" width="49%">
 </p>
