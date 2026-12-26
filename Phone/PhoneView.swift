@@ -115,6 +115,8 @@ struct PhoneView: View {
         hand.step(lean: calm ? (0, 0) : lean.read(now: now), now: now)
         if calm { follower.snap(to: hand.target.rounded(), touched: hand.touched) }
         else { follower.step(to: hand.target, touched: hand.touched, grip: hand.grip, now: now) }
+        // Урок нужен один раз: простоял перед глазами секунду, значит показан, даже если дальше не листали.
+        if !taught, deck.first?.id == -1, follower.read.contains(0) { DispatchQueue.main.async { taught = true } }
     }
 
     /// Пока цитату читают, раскладываем соседние: к свайпу их текст уже готов.
