@@ -30,6 +30,32 @@ https://github.com/user-attachments/assets/886b7067-dd53-47bd-b4f1-310ba8615f3d
   <img src="docs/smile.gif" alt="The word SMILE, its letters changing width in a wave" width="49%">
 </p>
 
+## How it works
+
+**A figure is a function of time.** There are no keyframes and no timeline. Each screen is a function that takes a moment and returns where every piece of glass is and how it is turned. SwiftUI's `Canvas` asks for it on every frame, so the motion has no loop point where it could jump.
+
+**The glass is a trick.** Every piece is a flat outline with thickness. The engine turns it, applies perspective and paints it in layers: the far side, the walls, a gradient face, a band of light that drifts across it, a bright rim and a soft glow. Nothing is actually refracted, which keeps the work light.
+
+**Motion blur is real.** Moving figures are drawn at several moments within a short exposure and added together, with more copies for faster motion. If a device falls behind, the engine gives up copies before it gives up smoothness.
+
+**One spring moves everything.** Paging and the close-up both follow a critically damped spring: it catches up with your finger or the crown as fast as it can without overshooting. It keeps its speed, so the target can change halfway without a jerk. The step is solved exactly, so it behaves the same at any frame rate:
+
+```swift
+static func spring(_ x: inout Double, _ v: inout Double, to target: Double, _ stiffness: Double, _ dt: Double) {
+    let gap = x - target, pull = (v + stiffness * gap) * dt, fade = exp(-stiffness * dt)
+    v = (v - stiffness * pull) * fade
+    x = target + (gap + pull) * fade
+}
+```
+
+**The transition is a position, not a timer.** Between two quotes the figure flies to the middle and towards you, blurs and fades to black, and the next one comes back the same way. How far along it is depends only on how far you have turned the crown or moved your finger. Once a quote arrives, its words come into focus one by one.
+
+**Letters morph as outlines.** The styles of SF share the same points in every letter, so a letter can be any mix of two widths. Lines are broken for the widest state, so the text never reflows while a word plays.
+
+**Most screens are assembled.** An object, a small companion and one of 18 motions make a screen. The deck is shuffled on every visit: quotes you have not read come first, and the same object is kept from coming back too soon.
+
+**One engine, two apps.** The watch and the phone share the same figures, type and motion. Your choice of sections and language travels straight from the phone to the watch over WatchConnectivity.
+
 ## Run it
 
 You need a Mac with Xcode 26 or newer. The apps run on iOS 26 and watchOS 26 or newer. There are no third-party dependencies.
@@ -68,7 +94,7 @@ They run on the Mac without a simulator and print `ok` or `FAIL`:
 ./Tools/preview.sh /tmp/lucid test hand sections link button
 ```
 
-The scripts expect an Apple silicon Mac and the macOS 26.5 SDK from the Command Line Tools. If yours is different, change the SDK path inside the script.
+You need an Apple silicon Mac. The scripts use the macOS 26.5 SDK from the Command Line Tools if it is installed, and the one inside Xcode otherwise.
 
 ## Rights
 

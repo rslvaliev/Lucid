@@ -1,18 +1,18 @@
 .DS_Store
 
-# личные настройки Xcode
+# Personal Xcode settings
 xcuserdata/
 *.xcuserstate
 
-# старые версии и тяжёлые картинки и видео
+# Old versions, heavy pictures and videos
 Archive/
 Preview/
 
-# ролик и кейс: 12 ГБ клипов, проект After Effects и готовые гифки.
-# Пересобираются через Tools/reel.sh, Tools/case.sh и Tools/banner-gif.sh
+# Film and case sources: clips, the After Effects project and finished GIFs.
+# Rebuilt with Tools/reel.sh, Tools/case.sh and Tools/banner-gif.sh
 Ролик/
 
-# видео, музыка и документы, которые случайно лежат рядом с проектом
+# Videos and documents that happen to sit next to the project
 /*.mp4
 /*.mov
 /*.pdf
