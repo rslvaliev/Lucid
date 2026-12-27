@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/cover.jpg" alt="Lucid: a glass spark with violet rays next to the app name" width="100%">
+  <img src="docs/cover.jpg" alt="Lucid: an open glass eye with a glowing spark and violet rays instead of the iris" width="100%">
 </p>
 
 # Lucid
