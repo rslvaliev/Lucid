@@ -32,11 +32,13 @@ https://github.com/user-attachments/assets/a7cb9dfe-8d76-4acb-9d55-128e66a1da14
 
 ## How it works
 
+Lucid runs on **Afterglow**, a small glass engine written from scratch in SwiftUI.
+
 **A figure is a function of time.** There are no keyframes and no timeline. Each screen is a function that takes a moment and returns where every piece of glass is and how it is turned. SwiftUI's `Canvas` asks for it on every frame, so the motion has no loop point where it could jump.
 
-**The glass is a trick.** Every piece is a flat outline with thickness. The engine turns it, applies perspective and paints it in layers: the far side, the walls, a gradient face, a band of light that drifts across it, a bright rim and a soft glow. Nothing is actually refracted, which keeps the work light.
+**The glass is a trick.** Every piece is a flat outline with thickness. Afterglow turns it, applies perspective and paints it in layers: the far side, the walls, a gradient face, a band of light that drifts across it, a bright rim and a soft glow. Nothing is actually refracted, which keeps the work light.
 
-**Motion blur is real.** Moving figures are drawn at several moments within a short exposure and added together, with more copies for faster motion. If a device falls behind, the engine gives up copies before it gives up smoothness.
+**Motion blur is real.** Moving figures are drawn at several moments within a short exposure and added together, with more copies for faster motion. If a device falls behind, Afterglow gives up copies before it gives up smoothness.
 
 **One spring moves everything.** Paging and the close-up both follow a critically damped spring: it catches up with your finger or the crown as fast as it can without overshooting. It keeps its speed, so the target can change halfway without a jerk. The step is solved exactly, so it behaves the same at any frame rate:
 
@@ -72,7 +74,7 @@ The app is not on the App Store.
 
 | Folder | What it holds |
 |---|---|
-| `Lucid/` | Shared by both apps: the glass engine, figures, quotes, type and transitions. Also the watch screen |
+| `Lucid/` | Shared by both apps: the Afterglow engine, figures, quotes, type and transitions. Also the watch screen |
 | `Phone/` | iPhone only: the feed, setup, profile and the glass button |
 | `Tools/` | Checks, plus the scripts that render the icon, the promo video and the case pictures with the same engine |
 | `docs/` | Pictures for this page |
