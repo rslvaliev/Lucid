@@ -115,15 +115,21 @@ func chance(_ a: Int, _ b: Double) -> Double { let s = sin(Double(a) * 12.9898 +
     }
 
     // 5. Глаз открыт: вместо радужки искра с лучами, как на иконке.
-    cover("5") { c in
-        let o = CGPoint(x: W / 2, y: H / 2)
-        iconLight(c, o, 720)
+    /// `inner`: полувысота раскрытого глаза, `outer`: полуразмеры рамы век, она всегда шире кадра. Доли от 860 точек.
+    func eye(_ c: GraphicsContext, _ o: CGPoint, icon: Double, outer: (Double, Double), inner: Double) {
+        iconLight(c, o, icon)
         // Веки: одна миндалевидная рама, шире кадра
         func almond(_ x: Double, _ y: Double) -> [CGPoint] { let n = 40; return (0..<n).map { let u = Double($0) / Double(n); return CGPoint(x: -x + 2 * x * u, y: -y * pow(sin(u * .pi), 0.8)) } + (0..<n).map { let u = Double($0) / Double(n); return CGPoint(x: x - 2 * x * u, y: y * pow(sin(u * .pi), 0.8)) } }
-        let lid = Slab(shape: [almond(1.62, 1.06), almond(1.12, 0.62)], tint: .violet, at: o, size: 860, rx: 0.05, ry: 0, rz: -0.06, depth: 0.22, light: 0.4)
+        let lid = Slab(shape: [almond(outer.0, outer.1), almond(1.12, inner)], tint: .violet, at: o, size: 860, rx: 0.05, ry: 0, rz: -0.06, depth: 0.22, light: 0.4)
         c.fill(line(outline(lid, 1)), with: .color(Color(red: 0.10, green: 0.04, blue: 0.36)), style: FillStyle(eoFill: true))      // лучи не просвечивают сквозь веко
         ink(c, [lid], halo: 0.1, unit: 800)
     }
+    cover("5") { c in eye(c, mid, icon: 720, outer: (1.62, 1.06), inner: 0.62) }
+    // Она же вертикальная, 1616×2102, для карточек на сайте: глаз раскрыт выше, искра крупнее.
+    let tall = CGPoint(x: W / 2, y: 930)
+    save(Canvas { c, _ in eye(c, tall, icon: 900, outer: (2.4, 2.1), inner: 0.92) }, W, 2102, "cover-tall", clear: false)
+    // И горизонтальная, 1920×1080, для шапки README: веки видны сверху и снизу, уголки глаза уходят за края.
+    save(Canvas { c, _ in var c = c; c.translateBy(x: 960, y: 540); c.scaleBy(x: 1.16, y: 1.16); eye(c, .zero, icon: 530, outer: (1.9, 1.06), inner: 0.415) }, 1920, 1080, "cover-wide", clear: false)
 
     // 6. Воронка из настоящих строк приложения, в середине искра.
     cover("6") { c in
