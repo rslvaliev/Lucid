@@ -100,7 +100,7 @@ You need an Apple silicon Mac. The scripts use the macOS 26.5 SDK from the Comma
 
 ## Rights
 
-© 2026 Ruslan Valiev. The code is here to read. It has no open-source licence yet, so please ask before reusing it. Quotes belong to their authors.
+© 2026 Ruslan Valiev. The code is released under the [MIT License](LICENSE). Quotes belong to their authors and are not covered by it.
 
 ## Credits
 
